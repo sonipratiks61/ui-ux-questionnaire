@@ -12,7 +12,7 @@ export type Question = {
   weight: number;
   options: AnswerOption[];
   domainIds: string[];
-  category?: string;
+  categoryId?: string | null;
 };
 
 export type Domain = {
@@ -21,7 +21,13 @@ export type Domain = {
   description: string;
 };
 
+export type Category = {
+  id: string;
+  name: string;
+};
+
 export type QuestionnaireData = {
   questions: Question[];
   domains: Domain[];
+  categories?: Category[];
 };

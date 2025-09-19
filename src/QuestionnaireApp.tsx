@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
+
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
@@ -28,7 +29,8 @@ import Tooltip from '@mui/material/Tooltip';
 import Typography from '@mui/material/Typography';
 import questionsData from './data/questions.json';
 import domainsData from './data/domains.json';
-import type { Domain, Question } from './types';
+import categoriesData from './data/categories.json';
+import type { Category, Domain, Question } from './types';
 import {
   buildDomainLookups,
   getInitialWeights,
@@ -36,10 +38,12 @@ import {
 } from './utils/questionnaire';
 
 const DEFAULT_RATING = 10;
+const UNCATEGORISED_ID = 'uncategorised';
 const UNCATEGORISED_LABEL = 'Uncategorised';
 
 const questions = questionsData as Question[];
 const domains = domainsData as Domain[];
+const categories = categoriesData as Category[];
 
 type Response = {
   answer: string;
@@ -49,7 +53,8 @@ type Response = {
 type ResultRow = {
   questionId: string;
   prompt: string;
-  category: string;
+  categoryId: string;
+  categoryName: string;
   questionWeight: number;
   selectedLabel: string;
   rating: number;
@@ -57,18 +62,21 @@ type ResultRow = {
   maxWeightedScore: number;
 };
 
-type GroupedQuestions = Array<{
-  category: string;
+type GroupedQuestion = {
+  categoryId: string;
+  categoryName: string;
   questions: Question[];
-}>;
-
+};
 const sliderMarks = [
   { value: 0, label: '0' },
   { value: 5, label: '5' },
   { value: 10, label: '10' }
 ];
 
-const { map: domainQuestionMap } = buildDomainLookups(questions, domains);
+const { map: domainQuestionMap, counts: domainQuestionCounts } = buildDomainLookups(questions, domains);
+
+const categoryMap = new Map<string, Category>();
+categories.forEach((category) => categoryMap.set(category.id, category));
 
 const resolveInitialDomain = (): string => {
   const requested = new URLSearchParams(window.location.search).get('domain') ?? '';
@@ -87,12 +95,14 @@ const toResultRow = (
   const optionScore = selectedOption?.score ?? 0;
   const rating = response?.rating ?? DEFAULT_RATING;
   const maxOptionScore = question.options.reduce((max, option) => (option.score > max ? option.score : max), 0);
-  const categoryLabel = question.category?.trim() || UNCATEGORISED_LABEL;
+  const categoryId = question.categoryId ?? UNCATEGORISED_ID;
+  const categoryName = question.categoryId ? categoryMap.get(question.categoryId)?.name ?? UNCATEGORISED_LABEL : UNCATEGORISED_LABEL;
 
   return {
     questionId: question.id,
     prompt: question.prompt,
-    category: categoryLabel,
+    categoryId,
+    categoryName,
     questionWeight: weight,
     selectedLabel: selectedOption?.label ?? 'No answer provided',
     rating,
@@ -101,105 +111,49 @@ const toResultRow = (
   };
 };
 
-const groupQuestionsByCategory = (domainQuestions: Question[]): GroupedQuestions => {
-  const groups = new Map<string, Question[]>();
+const groupQuestionsByCategory = (domainQuestions: Question[]): GroupedQuestion[] => {
+  const map = new Map<string, GroupedQuestion>();
   const order: string[] = [];
 
   domainQuestions.forEach((question) => {
-    const label = question.category?.trim() || UNCATEGORISED_LABEL;
-    if (!groups.has(label)) {
-      groups.set(label, []);
-      if (label !== UNCATEGORISED_LABEL) {
-        order.push(label);
-      }
+    const categoryId = question.categoryId ?? UNCATEGORISED_ID;
+    if (!map.has(categoryId)) {
+      const categoryName = question.categoryId ? categoryMap.get(question.categoryId)?.name ?? UNCATEGORISED_LABEL : UNCATEGORISED_LABEL;
+      map.set(categoryId, { categoryId, categoryName, questions: [] });
+      order.push(categoryId);
     }
-    groups.get(label)!.push(question);
+    map.get(categoryId)!.questions.push(question);
   });
 
-  const result: GroupedQuestions = order.map((category) => ({
-    category,
-    questions: groups.get(category) ?? []
-  }));
-
-  if (groups.has(UNCATEGORISED_LABEL)) {
-    result.push({ category: UNCATEGORISED_LABEL, questions: groups.get(UNCATEGORISED_LABEL) ?? [] });
-  }
-
-  return result;
+  return order.map((id) => map.get(id)!).filter(Boolean);
 };
 
-const SummaryCard = ({ total, max }: { total: number; max: number }) => {
-  const percent = max > 0 ? Math.min((total / max) * 100, 100) : 0;
+const resolveResultsEndpoint = (): string => {
+  const envValue = import.meta.env.VITE_RESULTS_ENDPOINT?.trim();
+  if (envValue) {
+    return envValue;
+  }
 
-  return (
-    <Paper
-      variant="outlined"
-      sx={{
-        p: 2.5,
-        borderRadius: 3,
-        display: 'flex',
-        alignItems: 'center',
-        gap: 3,
-        flexWrap: 'wrap'
-      }}
-    >
-      <Box sx={{ position: 'relative', display: 'inline-flex' }}>
-        <CircularProgress
-          variant="determinate"
-          value={percent}
-          size={88}
-          thickness={5}
-          color={percent >= 70 ? 'success' : percent >= 40 ? 'warning' : 'error'}
-        />
-        <Box
-          sx={{
-            top: 0,
-            left: 0,
-            bottom: 0,
-            right: 0,
-            position: 'absolute',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center'
-          }}
-        >
-          <Typography variant="subtitle1" fontWeight={700}>
-            {percent.toFixed(0)}%
-          </Typography>
-        </Box>
-      </Box>
+  if (typeof window !== 'undefined') {
+    const runtimeValue = window.QUESTIONNAIRE_RESULTS_ENDPOINT?.trim();
+    if (runtimeValue) {
+      return runtimeValue;
+    }
+  }
 
-      <Stack spacing={1} sx={{ minWidth: { xs: '100%', sm: 240 }, flexGrow: 1 }}>
-        <Typography variant="subtitle1" fontWeight={600}>
-          Overall score
-        </Typography>
-        <Typography variant="body2" color="text.secondary">
-          {total.toFixed(2)} out of {max.toFixed(2)} total points.
-        </Typography>
-        <LinearProgress
-          variant="determinate"
-          value={percent}
-          sx={{ height: 6, borderRadius: 3, bgcolor: 'grey.100' }}
-          color={percent >= 70 ? 'success' : percent >= 40 ? 'warning' : 'error'}
-        />
-      </Stack>
-    </Paper>
-  );
+  return '';
 };
 
 const QuestionnaireApp = () => {
-  const [selectedDomainId, setSelectedDomainId] = useState<string>('');
+  const [currentStep, setCurrentStep] = useState<'form' | 'results'>('form');
+  const [selectedDomainId] = useState(() => resolveInitialDomain());
   const [responses, setResponses] = useState<Record<string, Response>>({});
   const [weights, setWeights] = useState<Record<string, number>>({});
-  const [currentStep, setCurrentStep] = useState<'form' | 'results'>('form');
   const [error, setError] = useState('');
 
-  useEffect(() => {
-    const initialDomain = resolveInitialDomain();
-    setSelectedDomainId(initialDomain);
-  }, []);
+  const resultsEndpoint = useMemo(() => resolveResultsEndpoint(), []);
 
-  const selectedDomain = useMemo<Domain | undefined>(
+  const selectedDomain = useMemo(
     () => domains.find((domain) => domain.id === selectedDomainId),
     [selectedDomainId]
   );
@@ -251,6 +205,49 @@ const QuestionnaireApp = () => {
     [results]
   );
 
+  const submitResults = useCallback(async () => {
+    if (!resultsEndpoint || !selectedDomain) {
+      return;
+    }
+
+    const payload = {
+      domain: {
+        id: selectedDomain.id,
+        name: selectedDomain.name,
+        description: selectedDomain.description
+      },
+      scores: {
+        total: totalScore,
+        max: maxScore
+      },
+      responses: results.map((row) => ({
+        questionId: row.questionId,
+        prompt: row.prompt,
+        categoryId: row.categoryId,
+        categoryName: row.categoryName,
+        weight: row.questionWeight,
+        rating: row.rating,
+        weightedScore: row.weightedScore,
+        maxWeightedScore: row.maxWeightedScore,
+        answerLabel: row.selectedLabel,
+        answerValue: responses[row.questionId]?.answer ?? ''
+      })),
+      submittedAt: new Date().toISOString()
+    };
+
+    try {
+      await fetch(resultsEndpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(payload)
+      });
+    } catch (error) {
+      console.error('Failed to submit questionnaire results', error);
+    }
+  }, [resultsEndpoint, selectedDomain, results, totalScore, maxScore, responses]);
+
   const isComplete = domainQuestions.length > 0 && domainQuestions.every((question) => {
     const response = responses[question.id];
     return !!response?.answer && response.rating >= 0;
@@ -293,6 +290,7 @@ const QuestionnaireApp = () => {
       return;
     }
     setError('');
+    void submitResults();
     setCurrentStep('results');
   };
 
@@ -357,52 +355,57 @@ const QuestionnaireApp = () => {
               </Typography>
             </Stack>
 
-            {selectedDomain ? (
-              <Paper variant="outlined" sx={{ p: 2, backgroundColor: 'primary.50' }}>
-                <Typography variant="subtitle2" color="primary.dark">
-                  {selectedDomain.name}
-                </Typography>
-                <Typography variant="body2" color="text.secondary">
-                  {selectedDomain.description}
-                </Typography>
-                <Typography variant="caption" color="text.secondary">
-                  Switch domains by reopening the extension popup.
-                </Typography>
+            <Stack spacing={0.5}>
+              <Typography variant="subtitle2" color="text.secondary">
+                Domain
+              </Typography>
+              <Paper variant="outlined" sx={{ px: 2, py: 1.25, borderRadius: 2 }}>
+                <Stack direction="row" spacing={1} alignItems="center">
+                  <Typography variant="body2" sx={{ flexGrow: 1 }}>
+                    {selectedDomain?.name ?? 'Domain unavailable'}
+                  </Typography>
+                  {selectedDomain && (
+                    <Chip size="small" label={`${domainQuestionCounts[selectedDomain.id] ?? 0} Qs`} variant="outlined" color="default" />
+                  )}
+                </Stack>
               </Paper>
-            ) : (
-              <Alert severity="info">No domain selected. Reopen the extension popup to choose a domain.</Alert>
-            )}
+              <Typography variant="caption" color="text.secondary">
+                Domain is fixed for this checklist.
+              </Typography>
+            </Stack>
 
             {currentStep === 'form' && selectedDomain && (
               <Stack spacing={3}>
-                {groupedQuestions.length === 0 && (
+                {!groupedQuestions.length && (
                   <Alert severity="info">No questions are configured for this domain yet.</Alert>
                 )}
 
-                {groupedQuestions.map((section) => (
-                  <Stack key={section.category} spacing={1.5}>
-                    <Typography variant="h6" fontWeight={600}>
-                      {section.category}
-                    </Typography>
-                    <Stack spacing={2}>
-                      {section.questions.map((question) => (
-                        <QuestionCard
-                          key={question.id}
-                          question={question}
-                          response={responses[question.id]}
-                          weight={weights[question.id] ?? question.weight}
-                          onAnswerChange={handleAnswerChange}
-                          onRatingChange={handleRatingChange}
-                          onWeightChange={handleWeightChange}
-                        />
-                      ))}
+                <Stack spacing={2.5}>
+                  {groupedQuestions.map((section) => (
+                    <Stack key={section.categoryId} spacing={1.5}>
+                      <Typography variant="h6" fontWeight={600}>
+                        {section.categoryName}
+                      </Typography>
+                      <Stack spacing={2.5}>
+                        {section.questions.map((question) => (
+                          <QuestionCard
+                            key={question.id}
+                            question={question}
+                            response={responses[question.id]}
+                            weight={weights[question.id] ?? question.weight}
+                            onAnswerChange={handleAnswerChange}
+                            onRatingChange={handleRatingChange}
+                            onWeightChange={handleWeightChange}
+                          />
+                        ))}
+                      </Stack>
                     </Stack>
-                  </Stack>
-                ))}
+                  ))}
+                </Stack>
 
                 {error && <Alert severity="warning">{error}</Alert>}
 
-                <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.25} justifyContent="flex-end">
+                <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} justifyContent="flex-end">
                   <Button variant="text" onClick={handleClearResponses}>
                     Clear answers
                   </Button>
@@ -421,17 +424,79 @@ const QuestionnaireApp = () => {
                 <SummaryCard total={totalScore} max={maxScore} />
                 <ResultsTable rows={results} total={totalScore} maxScore={maxScore} />
                 <Divider />
-                <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.25} justifyContent="flex-end">
+                <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} justifyContent="flex-end">
                   <Button variant="text" onClick={handleEditResponses}>
                     Edit answers
                   </Button>
                 </Stack>
               </Stack>
             )}
+
+            {!selectedDomain && (
+              <Alert severity="info">No domain is available for this checklist.</Alert>
+            )}
           </Stack>
         </Box>
       </Paper>
     </Container>
+  );
+};
+const SummaryCard = ({ total, max }: { total: number; max: number }) => {
+  const percent = max > 0 ? Math.min((total / max) * 100, 100) : 0;
+
+  return (
+    <Paper
+      variant="outlined"
+      sx={{
+        p: 2.5,
+        borderRadius: 3,
+        display: 'flex',
+        alignItems: 'center',
+        gap: 3,
+        flexWrap: 'wrap'
+      }}
+    >
+      <Box sx={{ position: 'relative', display: 'inline-flex' }}>
+        <CircularProgress
+          variant="determinate"
+          value={percent}
+          size={88}
+          thickness={5}
+          color={percent >= 70 ? 'success' : percent >= 40 ? 'warning' : 'error'}
+        />
+        <Box
+          sx={{
+            top: 0,
+            left: 0,
+            bottom: 0,
+            right: 0,
+            position: 'absolute',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center'
+          }}
+        >
+          <Typography variant="subtitle1" fontWeight={700}>
+            {percent.toFixed(0)}%
+          </Typography>
+        </Box>
+      </Box>
+
+      <Stack spacing={1} sx={{ minWidth: { xs: '100%', sm: 240 }, flexGrow: 1 }}>
+        <Typography variant="subtitle1" fontWeight={600}>
+          Overall score
+        </Typography>
+        <Typography variant="body2" color="text.secondary">
+          {total.toFixed(2)} out of {max.toFixed(2)} total points.
+        </Typography>
+        <LinearProgress
+          variant="determinate"
+          value={percent}
+          sx={{ height: 6, borderRadius: 3, bgcolor: 'grey.100' }}
+          color={percent >= 70 ? 'success' : percent >= 40 ? 'warning' : 'error'}
+        />
+      </Stack>
+    </Paper>
   );
 };
 
@@ -554,7 +619,7 @@ const ResultsTable = ({ rows, total, maxScore }: { rows: ResultRow[]; total: num
             <TableRow key={row.questionId} hover sx={{ '& td': { py: 1 } }}>
               <TableCell>
                 <Typography variant="caption" color="text.secondary">
-                  {row.category}
+                  {row.categoryName}
                 </Typography>
               </TableCell>
               <TableCell sx={{ maxWidth: 220 }}>

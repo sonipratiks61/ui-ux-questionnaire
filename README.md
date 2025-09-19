@@ -59,3 +59,23 @@ npm run build
 - `npm run preview` – serve the built files locally for smoke testing.
 
 
+
+
+## Managing domains and questions
+
+- `npm run admin` - launch the editor UI at http://localhost:5173/ with unsaved-change prompts and file-backed saves.
+
+### Add or edit a domain
+
+1. Run `npm run admin`.
+2. Open the **Domains** tab and click **Add domain** or select one from the list.
+3. Edit the ID, name, and description in the dialog, then click **Save**.
+4. Press **Save changes** in the toolbar to persist `src/data/domains.json`.
+
+### Add or edit a question
+
+1. Run `npm run admin`.
+2. Switch to the **Questions** tab. Questions are grouped by category; drag to reorder inside a group.
+3. Use **Add question** (global) or a category’s **Add** button to insert a new item.
+4. Open a question row, adjust prompt, weight, category, domain IDs, or options, and click **Save**.
+5. Finish by hitting **Save changes** to write updates into `src/data/questions.json`.

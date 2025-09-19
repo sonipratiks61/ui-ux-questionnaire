@@ -1,3 +1,4 @@
+import { Buffer } from 'node:buffer';
 ﻿import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -8,6 +9,7 @@ const rootDir = fileURLToPath(new URL('.', import.meta.url));
 const adminHtmlPath = resolve(rootDir, 'admin.html');
 const questionsPath = resolve(rootDir, 'src/data/questions.json');
 const domainsPath = resolve(rootDir, 'src/data/domains.json');
+const categoriesPath = resolve(rootDir, 'src/data/categories.json');
 
 const writeJsonSafely = (targetPath: string, buffer: Buffer) => {
   const raw = buffer.toString('utf-8');
@@ -42,8 +44,14 @@ const createApiPlugin = () => ({
         return;
       }
 
-      if (req.method === 'POST' && (req.url === '/api/questions' || req.url === '/api/domains')) {
-        const targetPath = req.url === '/api/questions' ? questionsPath : domainsPath;
+      if (req.method === 'GET' && req.url === '/api/categories') {
+        res.setHeader('Content-Type', 'application/json');
+        res.end(readFileSync(categoriesPath, 'utf-8'));
+        return;
+      }
+
+      if (req.method === 'POST' && (req.url === '/api/questions' || req.url === '/api/domains' || req.url === '/api/categories')) {
+        const targetPath = req.url === '/api/questions' ? questionsPath : req.url === '/api/domains' ? domainsPath : categoriesPath;
         const chunks: Buffer[] = [];
         req.on('data', (chunk) => chunks.push(chunk as Buffer));
         req.on('end', () => {

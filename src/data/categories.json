@@ -1,0 +1,30 @@
+[
+  {
+    "id": "cart-page-guidelines",
+    "name": "Cart Page Guidelines"
+  },
+  {
+    "id": "checkout-page-guidelines",
+    "name": "Checkout Page Guidelines"
+  },
+  {
+    "id": "general-global-guidelines",
+    "name": "General & Global Guidelines"
+  },
+  {
+    "id": "homepage-guidelines",
+    "name": "Homepage Guidelines"
+  },
+  {
+    "id": "navigation-search-guidelines",
+    "name": "Navigation & Search Guidelines"
+  },
+  {
+    "id": "product-detail-page-pdp-guidelines",
+    "name": "Product Detail Page (PDP) Guidelines"
+  },
+  {
+    "id": "product-listing-page-plp-guidelines",
+    "name": "Product Listing Page (PLP) Guidelines"
+  }
+]
