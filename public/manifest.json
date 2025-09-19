@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "UI/UX Questionnaire",
+  "version": "0.1.0",
+  "description": "Evaluate domain-specific answers with weighted ratings.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "UI/UX Questionnaire"
+  }
+}

@@ -1,0 +1,2672 @@
+[
+  {
+    "id": "guideline-001",
+    "prompt": "Ensure a consistent visual hierarchy across all pages.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "General & Global Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-002",
+    "prompt": "Maintain a unified color palette and typography.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "General & Global Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-003",
+    "prompt": "Optimize page load times, aiming for a Core Web Vitals score of Good.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "General & Global Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-004",
+    "prompt": "Implement lazy loading for all images and videos below the fold.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "General & Global Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-005",
+    "prompt": "Ensure all clickable areas are a minimum of 42px x 42px.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "General & Global Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-006",
+    "prompt": "Use consistent icon styles throughout the site.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "General & Global Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-007",
+    "prompt": "Provide clear visual feedback on hover, focus, and click states for all interactive elements.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "General & Global Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-008",
+    "prompt": "Ensure the header and footer remain consistent across the entire website.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "General & Global Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-009",
+    "prompt": "Place important links like Store Locator, Track Order, and Contact Us in easily accessible areas.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "General & Global Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-010",
+    "prompt": "Implement a robust search functionality with auto-suggest and typo correction.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "General & Global Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-011",
+    "prompt": "Use a captivating, high-quality hero banner that is optimized for fast loading.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Homepage Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-012",
+    "prompt": "Ensure hero banners have clear, compelling CTAs.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Homepage Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-013",
+    "prompt": "Introduce lightweight, muted autoplay videos for brand storytelling.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Homepage Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-014",
+    "prompt": "Showcase a curated selection of best-selling or trending products.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Homepage Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-015",
+    "prompt": "Include a section for New Arrivals.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Homepage Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-016",
+    "prompt": "Feature user-generated content or a social media feed to build community.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Homepage Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-017",
+    "prompt": "Highlight promotions, sales, and special offers prominently.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Homepage Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-018",
+    "prompt": "Add trust signals such as customer testimonials or brand awards.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Homepage Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-019",
+    "prompt": "Ensure all carousels and sliders are accessible and have clear navigation controls.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Homepage Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-020",
+    "prompt": "Avoid an overly long homepage to prevent user fatigue.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Homepage Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-021",
+    "prompt": "Optimize the global navigation structure and mega-menus for better hierarchy.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Navigation & Search Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-022",
+    "prompt": "On mobile, use a hamburger menu that is easily accessible.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Navigation & Search Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-023",
+    "prompt": "Ensure mega-menus are not text-heavy and use imagery to enhance navigation.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Navigation & Search Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-024",
+    "prompt": "Place the search bar in a prominent and consistent location.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Navigation & Search Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-025",
+    "prompt": "Provide a persistent shopping cart/bag icon with a clear number of items.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Navigation & Search Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-026",
+    "prompt": "Offer clear breadcrumbs to help users understand their location on the site.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Navigation & Search Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-027",
+    "prompt": "Include gender-neutral or unified categories for a more inclusive experience.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Navigation & Search Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-028",
+    "prompt": "Ensure sub-categories are clearly visible and easy to navigate.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Navigation & Search Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-029",
+    "prompt": "Use forward/backward arrows or other visual cues for guiding users through categories on mobile.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Navigation & Search Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-030",
+    "prompt": "Make sure the navigation is sticky on scroll for both mobile and desktop.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Navigation & Search Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-031",
+    "prompt": "Implement a seamless, client-side filtering system to avoid page reloads.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Product Listing Page (PLP) Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-032",
+    "prompt": "Ensure filter options are prominent and easily accessible.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Product Listing Page (PLP) Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-033",
+    "prompt": "Provide clear sort-by options, including Price: Low to High, New Arrivals, and Customer Rating.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Product Listing Page (PLP) Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-034",
+    "prompt": "Use high-quality product images that are lazy-loaded.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Product Listing Page (PLP) Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-035",
+    "prompt": "Add quick-view functionality on hover for desktop users.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Product Listing Page (PLP) Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-036",
+    "prompt": "Use badges like Sale, Discount Percentage, or Bestseller on product thumbnails.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Product Listing Page (PLP) Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-037",
+    "prompt": "Ensure consistent infinite scrolling or clear pagination.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Product Listing Page (PLP) Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-038",
+    "prompt": "Provide an option to view products in a list or grid format.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Product Listing Page (PLP) Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-039",
+    "prompt": "Display a small, clear Add to Bag button on the product thumbnail.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Product Listing Page (PLP) Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-040",
+    "prompt": "Include a View Similar or Share option on product thumbnails.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Product Listing Page (PLP) Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-041",
+    "prompt": "Present key product information (specs, delivery, returns) clearly without burying it.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Product Detail Page (PDP) Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-042",
+    "prompt": "Use high-quality, multi-angle product images and short product videos.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Product Detail Page (PDP) Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-043",
+    "prompt": "Include a Size Chart that is easy to find and read.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Product Detail Page (PDP) Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-044",
+    "prompt": "Prominently display customer reviews and ratings.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Product Detail Page (PDP) Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-045",
+    "prompt": "Ensure Add to Bag and Buy Now CTAs are large, visible, and sticky on mobile.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Product Detail Page (PDP) Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-046",
+    "prompt": "Display applicable coupons and a Click to copy option.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Product Detail Page (PDP) Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-047",
+    "prompt": "Use urgency indicators like Only 2 left! or Limited Stock to create FOMO.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Product Detail Page (PDP) Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-048",
+    "prompt": "Provide clear information on delivery estimates.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Product Detail Page (PDP) Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-049",
+    "prompt": "Include a Copy URL and Share button with options for popular messaging apps like WhatsApp.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Product Detail Page (PDP) Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-050",
+    "prompt": "Suggest related or complementary products.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Product Detail Page (PDP) Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-051",
+    "prompt": "Offer Options like a Find My Fit or Size Guide tool (Clothing Sites),",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Product Detail Page (PDP) Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-052",
+    "prompt": "Clearly show all available color options and their corresponding images.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Product Detail Page (PDP) Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-053",
+    "prompt": "Make the product price prominent and easy to read.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Product Detail Page (PDP) Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-054",
+    "prompt": "Show a clear list of product features and benefits.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Product Detail Page (PDP) Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-055",
+    "prompt": "Ensure the product title is descriptive and easy to understand.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Product Detail Page (PDP) Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-056",
+    "prompt": "Include a clear and transparent returns policy.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Product Detail Page (PDP) Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-057",
+    "prompt": "Use icons or simple visuals to explain complex product features.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Product Detail Page (PDP) Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-058",
+    "prompt": "Allow users to add a product to a wishlist for later.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Product Detail Page (PDP) Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-059",
+    "prompt": "Clearly show the total price including taxes and shipping before checkout.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Product Detail Page (PDP) Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-060",
+    "prompt": "Provide social proof with a People who bought this also bought... section.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Product Detail Page (PDP) Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-061",
+    "prompt": "Estimated Delivery Date: Clearly show the estimated delivery date as early as the cart page, and confirm it during the checkout process.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Product Detail Page (PDP) Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-062",
+    "prompt": "Returns and Refunds: Reassure users by clearly stating the returns and refunds policy with a link to more detailed information.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Product Detail Page (PDP) Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-063",
+    "prompt": "Clear Visibility: Ensure the cart page is easy to find and navigate from any part of the website.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Cart Page Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-064",
+    "prompt": "Item Details: Clearly display the product image, name, size, quantity, and price for each item.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Cart Page Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-065",
+    "prompt": "Easy Quantity Adjustments: Allow users to easily increase, decrease, or remove items without page reloads.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Cart Page Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-066",
+    "prompt": "Order Summary: Show a detailed order summary, including subtotal, shipping costs (estimated or actual), and taxes.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Cart Page Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-067",
+    "prompt": "Saved for Later: Offer a \"Save for Later\" or \"Move to Wishlist\" option.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Cart Page Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-068",
+    "prompt": "Checkout CTA: Use a prominent, unambiguous CTA like \"Proceed to Checkout\" or \"Secure Checkout.\"",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Cart Page Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-069",
+    "prompt": "Personalized Recommendations: Display a \"You might also like...\" section with products related to items already in the cart.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Cart Page Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-070",
+    "prompt": "Bundle and Save: Offer a prompt like \"Buy this with [Product B] and save X%.\"",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Cart Page Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-071",
+    "prompt": "Free Shipping Threshold: Use a micro-message to show the user how close they are to a free shipping threshold, for example, \"Add $25 more to your cart to get free shipping!\" This can encourage a higher average order value.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Cart Page Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-072",
+    "prompt": "Product Upgrades: If a higher-tier version of a product exists, suggest an upgrade, such as \"Upgrade to the Pro version for just $20 more.\"",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Cart Page Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-073",
+    "prompt": "Estimated Delivery Date: Clearly show the estimated delivery date as early as the cart page, and confirm it during the checkout process.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Cart Page Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-074",
+    "prompt": "Returns and Refunds: Reassure users by clearly stating the returns and refunds policy with a link to more detailed information.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Cart Page Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-075",
+    "prompt": "Guest Checkout: Offer a guest checkout option.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Checkout Page Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-076",
+    "prompt": "Progress Indicator: Use a clear, multi-step progress indicator (e.g., Shipping > Payment > Review) to show the user their location in the process.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Checkout Page Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-077",
+    "prompt": "Minimalist Design: Remove unnecessary distractions like the main navigation menu from the checkout pages.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Checkout Page Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-078",
+    "prompt": "Form Simplicity: Use a single-page checkout or a simple multi-step form.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Checkout Page Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-079",
+    "prompt": "Address Autofill: Integrate address autofill functionality to speed up the process.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Checkout Page Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-080",
+    "prompt": "Payment Options: Offer a variety of payment methods.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Checkout Page Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-081",
+    "prompt": "Clear Error Messages: Provide helpful and clear error messages for invalid form entries.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Checkout Page Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-082",
+    "prompt": "Order Review: Before final payment, provide a comprehensive order review page.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Checkout Page Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-083",
+    "prompt": "Security Trust Badges: Display widely recognized security seals (e.g., SSL certificate logos) near the payment fields to reassure users about the safety of their information.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Checkout Page Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-084",
+    "prompt": "Payment Partner Logos: Show the logos of accepted payment methods (Visa, Mastercard, PayPal, etc.) to build trust.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Checkout Page Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-085",
+    "prompt": "Delivery Trust Badges: Use badges or icons to highlight shipping partners (e.g., FedEx, UPS) to indicate reliable delivery.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Checkout Page Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-086",
+    "prompt": "Estimated Delivery Date: Clearly show the estimated delivery date as early as the cart page, and confirm it during the checkout process.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Checkout Page Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-087",
+    "prompt": "Transparent Delivery Information: Provide clear and concise information about shipping costs and options, including standard, express, and international shipping.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Checkout Page Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-088",
+    "prompt": "Returns and Refunds: Reassure users by clearly stating the returns and refunds policy with a link to more detailed information.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Checkout Page Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "id": "guideline-089",
+    "prompt": "Social Proof: Integrate micro-messages like \"Join 500+ happy customers who have already purchased this item!\" to build confidence.",
+    "inputType": "radio",
+    "weight": 1,
+    "domainIds": [],
+    "category": "Checkout Page Guidelines",
+    "options": [
+      {
+        "value": "implemented",
+        "label": "Implemented",
+        "score": 1
+      },
+      {
+        "value": "partial",
+        "label": "Partially implemented",
+        "score": 0.6
+      },
+      {
+        "value": "planned",
+        "label": "Planned",
+        "score": 0.3
+      },
+      {
+        "value": "not-applicable",
+        "label": "Not applicable",
+        "score": 0.5
+      }
+    ]
+  }
+]

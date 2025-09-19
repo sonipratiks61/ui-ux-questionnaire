@@ -1,0 +1,12 @@
+﻿[
+  {
+    "id": "fashion",
+    "name": "Fashion",
+    "description": "Evaluate styling, merchandising, and branding decisions for apparel storefronts."
+  },
+  {
+    "id": "electronics",
+    "name": "Electronics",
+    "description": "Assess technical merchandising and support readiness for consumer electronics."
+  }
+]
