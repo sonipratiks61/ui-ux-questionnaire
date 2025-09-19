@@ -1,7 +1,7 @@
 [
   {
     "id": "guideline-001",
-    "prompt": "Ensure a consistent visual hierarchy across all pages.",
+    "prompt": "Ensure a consistent visual hierarchy across all pages.123",
     "inputType": "radio",
     "weight": 1,
     "domainIds": [],
