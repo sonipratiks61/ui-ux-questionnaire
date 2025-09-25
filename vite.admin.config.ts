@@ -10,6 +10,8 @@ const adminHtmlPath = resolve(rootDir, 'admin.html');
 const questionsPath = resolve(rootDir, 'src/data/questions.json');
 const domainsPath = resolve(rootDir, 'src/data/domains.json');
 const categoriesPath = resolve(rootDir, 'src/data/categories.json');
+const componentsPath = resolve(rootDir, 'src/data/components.json');
+const measuresPath = resolve(rootDir, 'src/data/measures.json');
 
 const writeJsonSafely = (targetPath: string, buffer: Buffer) => {
   const raw = buffer.toString('utf-8');
@@ -47,6 +49,18 @@ const createApiPlugin = () => ({
       if (req.method === 'GET' && req.url === '/api/categories') {
         res.setHeader('Content-Type', 'application/json');
         res.end(readFileSync(categoriesPath, 'utf-8'));
+        return;
+      }
+
+      if (req.method === 'GET' && req.url === '/api/components') {
+        res.setHeader('Content-Type', 'application/json');
+        res.end(readFileSync(componentsPath, 'utf-8'));
+        return;
+      }
+
+      if (req.method === 'GET' && req.url === '/api/measures') {
+        res.setHeader('Content-Type', 'application/json');
+        res.end(readFileSync(measuresPath, 'utf-8'));
         return;
       }
 

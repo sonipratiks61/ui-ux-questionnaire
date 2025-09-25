@@ -32,7 +32,7 @@ import {
   Typography
 } from '@mui/material';
 import { DragDropContext, Draggable, Droppable, type DropResult } from '@hello-pangea/dnd';
-import type { Category, Domain, Question } from '../types';
+import type { Category, Component, Domain, Measure, Question } from '../types';
 
 const UNCATEGORISED_ID = 'uncategorised';
 const UNCATEGORISED_LABEL = 'Uncategorised';
@@ -64,9 +64,25 @@ type CategoryDialogState = {
   isNew: boolean;
 };
 
+type ComponentDialogState = {
+  open: boolean;
+  componentIndex: number | null;
+  data: Component;
+  isNew: boolean;
+};
+
+type MeasureDialogState = {
+  open: boolean;
+  measureIndex: number | null;
+  data: Measure;
+  isNew: boolean;
+};
+
 const createDefaultQuestion = (categoryId?: string | null): Question => ({
   id: `guideline-${Date.now()}`,
   prompt: '',
+  componentId: null,
+  measureId: null,
   inputType: 'radio',
   weight: 1,
   domainIds: [],
@@ -88,45 +104,69 @@ const defaultCategory: Category = {
   name: ''
 };
 
+const defaultComponent: Component = {
+  id: '',
+  name: ''
+};
+
+const defaultMeasure: Measure = {
+  id: '',
+  name: ''
+};
+
 const AdminApp = () => {
   const [questions, setQuestions] = useState<Question[]>([]);
   const [domains, setDomains] = useState<Domain[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
-  const [tab, setTab] = useState<'domains' | 'questions' | 'categories'>('domains');
+  const [components, setComponents] = useState<Component[]>([]);
+  const [measures, setMeasures] = useState<Measure[]>([]);
+  const [tab, setTab] = useState<'domains' | 'questions' | 'components' | 'measures' | 'categories'>('domains');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
   const [dirtyQuestions, setDirtyQuestions] = useState(false);
   const [dirtyDomains, setDirtyDomains] = useState(false);
   const [dirtyCategories, setDirtyCategories] = useState(false);
+  const [dirtyComponents, setDirtyComponents] = useState(false);
+  const [dirtyMeasures, setDirtyMeasures] = useState(false);
   const [questionDialog, setQuestionDialog] = useState<QuestionDialogState | null>(null);
   const [domainDialog, setDomainDialog] = useState<DomainDialogState | null>(null);
   const [categoryDialog, setCategoryDialog] = useState<CategoryDialogState | null>(null);
+  const [componentDialog, setComponentDialog] = useState<ComponentDialogState | null>(null);
+  const [measureDialog, setMeasureDialog] = useState<MeasureDialogState | null>(null);
 
   const loadData = async () => {
     setLoading(true);
     setError('');
     try {
-      const [questionsRes, domainsRes, categoriesRes] = await Promise.all([
+      const [questionsRes, domainsRes, categoriesRes, componentsRes, measuresRes] = await Promise.all([
         fetch('/api/questions'),
         fetch('/api/domains'),
-        fetch('/api/categories')
+        fetch('/api/categories'),
+        fetch('/api/components'),
+        fetch('/api/measures')
       ]);
 
-      if (!questionsRes.ok || !domainsRes.ok || !categoriesRes.ok) {
+      if (!questionsRes.ok || !domainsRes.ok || !categoriesRes.ok || !componentsRes.ok || !measuresRes.ok) {
         throw new Error('Failed to load data');
       }
 
       const questionsData = (await questionsRes.json()) as Question[];
       const domainsData = (await domainsRes.json()) as Domain[];
       const categoriesData = (await categoriesRes.json()) as Category[];
+      const componentsData = (await componentsRes.json()) as Component[];
+      const measuresData = (await measuresRes.json()) as Measure[];
 
       setQuestions(questionsData);
       setDomains(domainsData);
       setCategories(categoriesData);
+      setComponents(componentsData);
+      setMeasures(measuresData);
       setDirtyQuestions(false);
       setDirtyDomains(false);
       setDirtyCategories(false);
+      setDirtyComponents(false);
+      setDirtyMeasures(false);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unknown error');
     } finally {
@@ -166,9 +206,27 @@ const AdminApp = () => {
         });
         if (!res.ok) throw new Error('Failed to save categories');
       }
+      if (dirtyComponents) {
+        const res = await fetch('/api/components', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(components, null, 2)
+        });
+        if (!res.ok) throw new Error('Failed to save components');
+      }
+      if (dirtyMeasures) {
+        const res = await fetch('/api/measures', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(measures, null, 2)
+        });
+        if (!res.ok) throw new Error('Failed to save measures');
+      }
       setDirtyQuestions(false);
       setDirtyDomains(false);
       setDirtyCategories(false);
+      setDirtyComponents(false);
+      setDirtyMeasures(false);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unknown error');
     } finally {
@@ -181,6 +239,18 @@ const AdminApp = () => {
     categories.forEach((category) => map.set(category.id, category));
     return map;
   }, [categories]);
+
+  const componentMap = useMemo(() => {
+    const map = new Map<string, Component>();
+    components.forEach((component) => map.set(component.id, component));
+    return map;
+  }, [components]);
+
+  const measureMap = useMemo(() => {
+    const map = new Map<string, Measure>();
+    measures.forEach((measure) => map.set(measure.id, measure));
+    return map;
+  }, [measures]);
 
   const groupedQuestions: GroupedQuestion[] = useMemo(() => {
     const order: string[] = [];
@@ -205,6 +275,9 @@ const AdminApp = () => {
   const handleQuestionDialogClose = () => setQuestionDialog(null);
   const handleDomainDialogClose = () => setDomainDialog(null);
   const handleCategoryDialogClose = () => setCategoryDialog(null);
+
+  const handleComponentDialogClose = () => setComponentDialog(null);
+  const handleMeasureDialogClose = () => setMeasureDialog(null);
 
   const openQuestionDialog = (questionIndex: number | null, categoryId?: string) => {
     if (questionIndex === null) {
@@ -244,16 +317,40 @@ const AdminApp = () => {
     }
   };
 
+  const openComponentDialog = (componentIndex: number | null) => {
+    if (componentIndex === null) {
+      setComponentDialog({ open: true, componentIndex: null, data: { ...defaultComponent }, isNew: true });
+    } else {
+      const component = components[componentIndex];
+      setComponentDialog({ open: true, componentIndex, data: { ...component }, isNew: false });
+    }
+  };
+
+  const openMeasureDialog = (measureIndex: number | null) => {
+    if (measureIndex === null) {
+      setMeasureDialog({ open: true, measureIndex: null, data: { ...defaultMeasure }, isNew: true });
+    } else {
+      const measure = measures[measureIndex];
+      setMeasureDialog({ open: true, measureIndex, data: { ...measure }, isNew: false });
+    }
+  };
+
   const saveQuestionDialog = () => {
     if (!questionDialog) return;
     const { questionIndex, data, isNew } = questionDialog;
 
+    const normalized: Question = {
+      ...data,
+      componentId: data.componentId ? data.componentId : null,
+      measureId: data.measureId ? data.measureId : null
+    };
+
     setQuestions((prev) => {
       if (isNew || questionIndex === null) {
-        return [data, ...prev];
+        return [normalized, ...prev];
       }
       const next = [...prev];
-      next[questionIndex] = data;
+      next[questionIndex] = normalized;
       return next;
     });
     setDirtyQuestions(true);
@@ -292,6 +389,74 @@ const AdminApp = () => {
     handleCategoryDialogClose();
   };
 
+  const saveComponentDialog = () => {
+    if (!componentDialog) return;
+    const { componentIndex, data, isNew } = componentDialog;
+    const previousId = !isNew && componentIndex !== null ? components[componentIndex]?.id : undefined;
+
+    setComponents((prev) => {
+      if (isNew || componentIndex === null) {
+        return [...prev, data];
+      }
+      const next = [...prev];
+      next[componentIndex] = data;
+      return next;
+    });
+
+    if (previousId && previousId !== data.id) {
+      let changed = false;
+      setQuestions((prev) =>
+        prev.map((question) => {
+          if (question.componentId === previousId) {
+            changed = true;
+            return { ...question, componentId: data.id };
+          }
+          return question;
+        })
+      );
+      if (changed) {
+        setDirtyQuestions(true);
+      }
+    }
+
+    setDirtyComponents(true);
+    handleComponentDialogClose();
+  };
+
+  const saveMeasureDialog = () => {
+    if (!measureDialog) return;
+    const { measureIndex, data, isNew } = measureDialog;
+    const previousId = !isNew && measureIndex !== null ? measures[measureIndex]?.id : undefined;
+
+    setMeasures((prev) => {
+      if (isNew || measureIndex === null) {
+        return [...prev, data];
+      }
+      const next = [...prev];
+      next[measureIndex] = data;
+      return next;
+    });
+
+    if (previousId && previousId !== data.id) {
+      let changed = false;
+      setQuestions((prev) =>
+        prev.map((question) => {
+          if (question.measureId === previousId) {
+            changed = true;
+            return { ...question, measureId: data.id };
+          }
+          return question;
+        })
+      );
+      if (changed) {
+        setDirtyQuestions(true);
+      }
+    }
+
+    setDirtyMeasures(true);
+    handleMeasureDialogClose();
+  };
+
   const handleQuestionDelete = (questionIndex: number) => {
     setQuestions((prev) => prev.filter((_, idx) => idx !== questionIndex));
     setDirtyQuestions(true);
@@ -300,6 +465,48 @@ const AdminApp = () => {
   const handleDomainDelete = (domainIndex: number) => {
     setDomains((prev) => prev.filter((_, idx) => idx !== domainIndex));
     setDirtyDomains(true);
+  };
+
+  const handleComponentDelete = (componentIndex: number) => {
+    const componentId = components[componentIndex]?.id;
+    setComponents((prev) => prev.filter((_, idx) => idx !== componentIndex));
+    if (componentId) {
+      let changed = false;
+      setQuestions((prev) =>
+        prev.map((question) => {
+          if (question.componentId === componentId) {
+            changed = true;
+            return { ...question, componentId: null };
+          }
+          return question;
+        })
+      );
+      if (changed) {
+        setDirtyQuestions(true);
+      }
+    }
+    setDirtyComponents(true);
+  };
+
+  const handleMeasureDelete = (measureIndex: number) => {
+    const measureId = measures[measureIndex]?.id;
+    setMeasures((prev) => prev.filter((_, idx) => idx !== measureIndex));
+    if (measureId) {
+      let changed = false;
+      setQuestions((prev) =>
+        prev.map((question) => {
+          if (question.measureId === measureId) {
+            changed = true;
+            return { ...question, measureId: null };
+          }
+          return question;
+        })
+      );
+      if (changed) {
+        setDirtyQuestions(true);
+      }
+    }
+    setDirtyMeasures(true);
   };
 
   const handleCategoryDelete = (categoryIndex: number) => {
@@ -314,6 +521,18 @@ const AdminApp = () => {
       setDirtyQuestions(true);
     }
     setDirtyCategories(true);
+  };
+
+  const handleComponentDialogDelete = () => {
+    if (!componentDialog || componentDialog.componentIndex === null) return;
+    handleComponentDelete(componentDialog.componentIndex);
+    handleComponentDialogClose();
+  };
+
+  const handleMeasureDialogDelete = () => {
+    if (!measureDialog || measureDialog.measureIndex === null) return;
+    handleMeasureDelete(measureDialog.measureIndex);
+    handleMeasureDialogClose();
   };
 
   const handleCategoryDialogDelete = () => {
@@ -355,7 +574,7 @@ const AdminApp = () => {
     setDirtyQuestions(true);
   };
 
-  const dirty = dirtyDomains || dirtyQuestions || dirtyCategories;
+  const dirty = dirtyDomains || dirtyQuestions || dirtyCategories || dirtyComponents || dirtyMeasures;
 
   useEffect(() => {
     const handleBeforeUnload = (event: BeforeUnloadEvent) => {
@@ -369,7 +588,7 @@ const AdminApp = () => {
 
   const handleTabChange = (
     _: React.SyntheticEvent,
-    value: 'domains' | 'questions' | 'categories'
+    value: 'domains' | 'questions' | 'components' | 'measures' | 'categories'
   ) => {
     if (value !== tab && dirty) {
       const proceed = window.confirm('You have unsaved changes. Continue without saving?');
@@ -433,8 +652,10 @@ const AdminApp = () => {
         </Stack>
 
         <Tabs value={tab} onChange={handleTabChange}>
-          <Tab label={`Domains (${domains.length})`} value="domains" />
           <Tab label={`Questions (${questions.length})`} value="questions" />
+          <Tab label={`Domains (${domains.length})`} value="domains" />
+          <Tab label={`Components (${components.length})`} value="components" />
+          <Tab label={`Measures (${measures.length})`} value="measures" />
           <Tab label={`Categories (${categories.length})`} value="categories" />
         </Tabs>
 
@@ -487,6 +708,47 @@ const AdminApp = () => {
               </Paper>
             )}
 
+            {tab === 'components' && (
+              <Paper variant="outlined" sx={{ p: 2 }}>
+                <Stack spacing={2}>
+                  <Button startIcon={<AddCircleOutlineIcon />} variant="outlined" onClick={() => openComponentDialog(null)}>
+                    Add component
+                  </Button>
+                  <List>
+                    {components.map((component, index) => (
+                      <ListItem
+                        key={`${component.id}-${index}`}
+                        disablePadding
+                        secondaryAction={
+                          <IconButton
+                            edge="end"
+                            color="error"
+                            onClick={(event) => {
+                              event.stopPropagation();
+                              handleComponentDelete(index);
+                            }}
+                            aria-label="Delete component"
+                          >
+                            <DeleteIcon fontSize="small" />
+                          </IconButton>
+                        }
+                      >
+                        <ListItemButton onClick={() => openComponentDialog(index)}>
+                          <ListItemText
+                            primary={component.name || component.id || `Component ${index + 1}`}
+                            secondary={component.id}
+                          />
+                        </ListItemButton>
+                      </ListItem>
+                    ))}
+                  </List>
+                  {!components.length && (
+                    <Typography color="text.secondary">No components yet. Add one to get started.</Typography>
+                  )}
+                </Stack>
+              </Paper>
+            )}
+
             {tab === 'questions' && (
               <Stack spacing={2}>
                 <Button
@@ -517,7 +779,7 @@ const AdminApp = () => {
                                 onClick={() =>
                                   openQuestionDialog(
                                     null,
-                                    group.categoryId === UNCATEGORISED_ID ? null : group.categoryId
+                                    group.categoryId === UNCATEGORISED_ID ? undefined : group.categoryId
                                   )
                                 }
                               >
@@ -546,8 +808,22 @@ const AdminApp = () => {
                                               {question.prompt || question.id}
                                             </Typography>
                                             <Typography variant="caption" color="text.secondary">
-                                              Weight {question.weight.toFixed(2)} · {question.inputType}
+                                              Weight {question.weight.toFixed(2)} | {question.inputType}
                                             </Typography>
+                                            {(question.componentId || question.measureId) && (
+                                              <Stack direction={{ xs: 'column', sm: 'row' }} spacing={0.5}>
+                                                {question.componentId && (
+                                                  <Typography variant="caption" color="text.secondary">
+                                                    Component: {componentMap.get(question.componentId)?.name ?? question.componentId}
+                                                  </Typography>
+                                                )}
+                                                {question.measureId && (
+                                                  <Typography variant="caption" color="text.secondary">
+                                                    Measure: {measureMap.get(question.measureId)?.name ?? question.measureId}
+                                                  </Typography>
+                                                )}
+                                              </Stack>
+                                            )}
                                           </Box>
                                           <IconButton size="small" onClick={() => openQuestionDialog(index)} aria-label="Edit question">
                                             <EditIcon fontSize="small" />
@@ -570,6 +846,47 @@ const AdminApp = () => {
                   </DragDropContext>
                 )}
               </Stack>
+            )}
+
+            {tab === 'measures' && (
+              <Paper variant="outlined" sx={{ p: 2 }}>
+                <Stack spacing={2}>
+                  <Button startIcon={<AddCircleOutlineIcon />} variant="outlined" onClick={() => openMeasureDialog(null)}>
+                    Add measure
+                  </Button>
+                  <List>
+                    {measures.map((measure, index) => (
+                      <ListItem
+                        key={`${measure.id}-${index}`}
+                        disablePadding
+                        secondaryAction={
+                          <IconButton
+                            edge="end"
+                            color="error"
+                            onClick={(event) => {
+                              event.stopPropagation();
+                              handleMeasureDelete(index);
+                            }}
+                            aria-label="Delete measure"
+                          >
+                            <DeleteIcon fontSize="small" />
+                          </IconButton>
+                        }
+                      >
+                        <ListItemButton onClick={() => openMeasureDialog(index)}>
+                          <ListItemText
+                            primary={measure.name || measure.id || `Measure ${index + 1}`}
+                            secondary={measure.id}
+                          />
+                        </ListItemButton>
+                      </ListItem>
+                    ))}
+                  </List>
+                  {!measures.length && (
+                    <Typography color="text.secondary">No measures yet. Add one to get started.</Typography>
+                  )}
+                </Stack>
+              </Paper>
             )}
 
             {tab === 'categories' && (
@@ -646,6 +963,60 @@ const AdminApp = () => {
                 }
               />
               <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1}>
+                <TextField
+                  label="Component"
+                  select
+                  fullWidth
+                  value={questionDialog.data.componentId ?? ''}
+                  onChange={(event) =>
+                    setQuestionDialog((prev) =>
+                      prev
+                        ? {
+                            ...prev,
+                            data: {
+                              ...prev.data,
+                              componentId: event.target.value === '' ? null : (event.target.value as string)
+                            }
+                          }
+                        : prev
+                    )
+                  }
+                >
+                  <MenuItem value="">None</MenuItem>
+                  {components.map((component) => (
+                    <MenuItem key={component.id} value={component.id}>
+                      {component.name}
+                    </MenuItem>
+                  ))}
+                </TextField>
+                <TextField
+                  label="Measure"
+                  select
+                  fullWidth
+                  value={questionDialog.data.measureId ?? ''}
+                  onChange={(event) =>
+                    setQuestionDialog((prev) =>
+                      prev
+                        ? {
+                            ...prev,
+                            data: {
+                              ...prev.data,
+                              measureId: event.target.value === '' ? null : (event.target.value as string)
+                            }
+                          }
+                        : prev
+                    )
+                  }
+                >
+                  <MenuItem value="">None</MenuItem>
+                  {measures.map((measure) => (
+                    <MenuItem key={measure.id} value={measure.id}>
+                      {measure.name}
+                    </MenuItem>
+                  ))}
+                </TextField>
+              </Stack>
+              <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1}>
                 <Select
                   size="small"
                   sx={{ minWidth: 160 }}
@@ -720,13 +1091,15 @@ const AdminApp = () => {
                 getOptionLabel={(option) => option.name || option.id}
                 isOptionEqualToValue={(option, value) => option.id === value.id}
                 renderTags={(value, getTagProps) =>
-                  value.map((option, index) => (
-                    <Chip
-                      key={option.id}
-                      label={option.name || option.id}
-                      {...getTagProps({ index })}
-                    />
-                  ))
+                  value.map((option, index) => {
+                    const chipProps = getTagProps({ index });
+                    return (
+                      <Chip
+                        {...chipProps}
+                        label={option.name || option.id}
+                      />
+                    );
+                  })
                 }
                 renderInput={(params) => (
                   <TextField {...params} label="Domains" placeholder="Select domains" />
@@ -917,6 +1290,92 @@ const AdminApp = () => {
             </Button>
           )}
           <Button onClick={saveDomainDialog} variant="contained">
+            Save
+          </Button>
+        </DialogActions>
+      </Dialog>
+
+      <Dialog open={!!componentDialog} onClose={handleComponentDialogClose} maxWidth="sm" fullWidth>
+        <DialogTitle>{componentDialog?.isNew ? 'Add component' : 'Edit component'}</DialogTitle>
+        <DialogContent>
+          {componentDialog && (
+            <Stack spacing={2} mt={1}>
+              <TextField
+                label="ID"
+                value={componentDialog.data.id}
+                onChange={(event) =>
+                  setComponentDialog((prev) =>
+                    prev
+                      ? { ...prev, data: { ...prev.data, id: event.target.value } }
+                      : prev
+                  )
+                }
+              />
+              <TextField
+                label="Name"
+                value={componentDialog.data.name}
+                onChange={(event) =>
+                  setComponentDialog((prev) =>
+                    prev
+                      ? { ...prev, data: { ...prev.data, name: event.target.value } }
+                      : prev
+                  )
+                }
+              />
+            </Stack>
+          )}
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={handleComponentDialogClose}>Cancel</Button>
+          {!componentDialog?.isNew && (
+            <Button onClick={handleComponentDialogDelete} color="error">
+              Delete
+            </Button>
+          )}
+          <Button onClick={saveComponentDialog} variant="contained">
+            Save
+          </Button>
+        </DialogActions>
+      </Dialog>
+
+      <Dialog open={!!measureDialog} onClose={handleMeasureDialogClose} maxWidth="sm" fullWidth>
+        <DialogTitle>{measureDialog?.isNew ? 'Add measure' : 'Edit measure'}</DialogTitle>
+        <DialogContent>
+          {measureDialog && (
+            <Stack spacing={2} mt={1}>
+              <TextField
+                label="ID"
+                value={measureDialog.data.id}
+                onChange={(event) =>
+                  setMeasureDialog((prev) =>
+                    prev
+                      ? { ...prev, data: { ...prev.data, id: event.target.value } }
+                      : prev
+                  )
+                }
+              />
+              <TextField
+                label="Name"
+                value={measureDialog.data.name}
+                onChange={(event) =>
+                  setMeasureDialog((prev) =>
+                    prev
+                      ? { ...prev, data: { ...prev.data, name: event.target.value } }
+                      : prev
+                  )
+                }
+              />
+            </Stack>
+          )}
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={handleMeasureDialogClose}>Cancel</Button>
+          {!measureDialog?.isNew && (
+            <Button onClick={handleMeasureDialogDelete} color="error">
+              Delete
+            </Button>
+          )}
+          <Button onClick={saveMeasureDialog} variant="contained">
             Save
           </Button>
         </DialogActions>

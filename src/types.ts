@@ -10,9 +10,21 @@ export type Question = {
   prompt: string;
   inputType: 'radio' | 'dropdown';
   weight: number;
+  componentId?: string | null;
+  measureId?: string | null;
   options: AnswerOption[];
   domainIds: string[];
   categoryId?: string | null;
+};
+
+export type Component = {
+  id: string;
+  name: string;
+};
+
+export type Measure = {
+  id: string;
+  name: string;
 };
 
 export type Domain = {
@@ -30,4 +42,6 @@ export type QuestionnaireData = {
   questions: Question[];
   domains: Domain[];
   categories?: Category[];
+  components?: Component[];
+  measures?: Measure[];
 };

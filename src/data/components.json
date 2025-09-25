@@ -1,0 +1,14 @@
+[
+  {
+    "id": "home-page",
+    "name": "Home Page"
+  },
+  {
+    "id": "navigation",
+    "name": "Navigation"
+  },
+  {
+    "id": "footer",
+    "name": "Footer"
+  }
+]

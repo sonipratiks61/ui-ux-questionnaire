@@ -30,7 +30,9 @@ import Typography from '@mui/material/Typography';
 import questionsData from './data/questions.json';
 import domainsData from './data/domains.json';
 import categoriesData from './data/categories.json';
-import type { Category, Domain, Question } from './types';
+import componentsData from './data/components.json';
+import measuresData from './data/measures.json';
+import type { Category, Component, Domain, Measure, Question } from './types';
 import {
   buildDomainLookups,
   getInitialWeights,
@@ -44,6 +46,8 @@ const UNCATEGORISED_LABEL = 'Uncategorised';
 const questions = questionsData as Question[];
 const domains = domainsData as Domain[];
 const categories = categoriesData as Category[];
+const components = componentsData as Component[];
+const measures = measuresData as Measure[];
 
 type Response = {
   answer: string;
@@ -53,6 +57,10 @@ type Response = {
 type ResultRow = {
   questionId: string;
   prompt: string;
+  componentId?: string | null;
+  componentName: string;
+  measureId?: string | null;
+  measureName: string;
   categoryId: string;
   categoryName: string;
   questionWeight: number;
@@ -78,6 +86,12 @@ const { map: domainQuestionMap, counts: domainQuestionCounts } = buildDomainLook
 const categoryMap = new Map<string, Category>();
 categories.forEach((category) => categoryMap.set(category.id, category));
 
+const componentMap = new Map<string, Component>();
+components.forEach((component) => componentMap.set(component.id, component));
+
+const measureMap = new Map<string, Measure>();
+measures.forEach((measure) => measureMap.set(measure.id, measure));
+
 const resolveInitialDomain = (): string => {
   const requested = new URLSearchParams(window.location.search).get('domain') ?? '';
   if (requested && domains.some((domain) => domain.id === requested)) {
@@ -98,9 +112,18 @@ const toResultRow = (
   const categoryId = question.categoryId ?? UNCATEGORISED_ID;
   const categoryName = question.categoryId ? categoryMap.get(question.categoryId)?.name ?? UNCATEGORISED_LABEL : UNCATEGORISED_LABEL;
 
+  const componentId = question.componentId ?? null;
+  const measureId = question.measureId ?? null;
+  const componentName = componentId ? componentMap.get(componentId)?.name ?? '' : '';
+  const measureName = measureId ? measureMap.get(measureId)?.name ?? '' : '';
+
   return {
     questionId: question.id,
     prompt: question.prompt,
+    componentId,
+    componentName,
+    measureId,
+    measureName,
     categoryId,
     categoryName,
     questionWeight: weight,
@@ -223,6 +246,10 @@ const QuestionnaireApp = () => {
       responses: results.map((row) => ({
         questionId: row.questionId,
         prompt: row.prompt,
+        componentId: row.componentId ?? null,
+        componentName: row.componentName,
+        measureId: row.measureId ?? null,
+        measureName: row.measureName,
         categoryId: row.categoryId,
         categoryName: row.categoryName,
         weight: row.questionWeight,
