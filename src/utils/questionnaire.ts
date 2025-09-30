@@ -1,4 +1,4 @@
-﻿import type { Domain, Question } from '../types';
+import type { Domain, Question } from '../types';
 
 export type QuestionCountMap = Record<string, number>;
 export type DomainQuestionMap = Map<string, Question[]>;
@@ -20,6 +20,9 @@ export const buildDomainLookups = (
   });
 
   questions.forEach((question) => {
+    if (question.enabled !== true) {
+      return;
+    }
     const targetDomains = question.domainIds.length ? question.domainIds : domainIds;
 
     targetDomains.forEach((domainId) => {
@@ -48,3 +51,5 @@ export const getInitialWeights = (questions: Question[]): Record<string, number>
     return acc;
   }, {});
 };
+
+

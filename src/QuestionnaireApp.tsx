@@ -1,14 +1,16 @@
-
+﻿
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
+import DownloadIcon from '@mui/icons-material/Download';
 import Chip from '@mui/material/Chip';
 import CircularProgress from '@mui/material/CircularProgress';
 import Container from '@mui/material/Container';
 import Divider from '@mui/material/Divider';
 import FormControl from '@mui/material/FormControl';
 import FormControlLabel from '@mui/material/FormControlLabel';
+import FormLabel from '@mui/material/FormLabel';
 import InputLabel from '@mui/material/InputLabel';
 import LinearProgress from '@mui/material/LinearProgress';
 import MenuItem from '@mui/material/MenuItem';
@@ -27,6 +29,7 @@ import TableRow from '@mui/material/TableRow';
 import TextField from '@mui/material/TextField';
 import Tooltip from '@mui/material/Tooltip';
 import Typography from '@mui/material/Typography';
+import * as XLSX from 'xlsx';
 import questionsData from './data/questions.json';
 import domainsData from './data/domains.json';
 import categoriesData from './data/categories.json';
@@ -49,8 +52,19 @@ const categories = categoriesData as Category[];
 const components = componentsData as Component[];
 const measures = measuresData as Measure[];
 
+const resolveInitialDomain = (): string => {
+  try {
+    const requested = new URLSearchParams(window.location.search).get('domain') ?? '';
+    if (requested && domains.some((d) => d.id === requested)) return requested;
+  } catch {}
+  return domains[0]?.id ?? '';
+};
+
+type Device = 'desktop' | 'mobile';
+
 type Response = {
-  answer: string;
+  desktopAnswer: string;
+  mobileAnswer: string;
   rating: number;
 };
 
@@ -64,9 +78,19 @@ type ResultRow = {
   categoryId: string;
   categoryName: string;
   questionWeight: number;
-  selectedLabel: string;
   rating: number;
-  weightedScore: number;
+  desktop: {
+    answerValue: string;
+    answerLabel: string;
+    score: number;
+    weightedScore: number;
+  };
+  mobile: {
+    answerValue: string;
+    answerLabel: string;
+    score: number;
+    weightedScore: number;
+  };
   maxWeightedScore: number;
 };
 
@@ -92,12 +116,19 @@ components.forEach((component) => componentMap.set(component.id, component));
 const measureMap = new Map<string, Measure>();
 measures.forEach((measure) => measureMap.set(measure.id, measure));
 
-const resolveInitialDomain = (): string => {
-  const requested = new URLSearchParams(window.location.search).get('domain') ?? '';
-  if (requested && domains.some((domain) => domain.id === requested)) {
-    return requested;
-  }
-  return domains[0]?.id ?? '';
+
+
+const resolveInitialSiteUrl = (): string => {
+  const requested = new URLSearchParams(window.location.search).get('site') ?? '';
+  return requested;
+};
+
+const gradeFromScore = (score: number): string => {
+  if (score >= 0.85) return 'A';
+  if (score >= 0.65) return 'B';
+  if (score >= 0.45) return 'C';
+  if (score >= 0.25) return 'D';
+  return 'E';
 };
 
 const toResultRow = (
@@ -105,31 +136,49 @@ const toResultRow = (
   weight: number,
   response: Response | undefined
 ): ResultRow => {
-  const selectedOption = question.options.find((opt) => opt.value === response?.answer);
-  const optionScore = selectedOption?.score ?? 0;
+  const desktopAnswer = response?.desktopAnswer ?? '';
+  const mobileAnswer = response?.mobileAnswer ?? '';
   const rating = response?.rating ?? DEFAULT_RATING;
+
+  const desktopOption = question.options.find((opt) => opt.value === desktopAnswer);
+  const mobileOption = question.options.find((opt) => opt.value === mobileAnswer);
+
+  const desktopScore = desktopOption?.score ?? 0;
+  const mobileScore = mobileOption?.score ?? 0;
+  const desktopLabel = desktopOption?.label ?? 'No answer selected';
+  const mobileLabel = mobileOption?.label ?? 'No answer selected';
+  const desktopWeightedScore = Math.round(weight * desktopScore * rating * 100) / 100;
+  const mobileWeightedScore = Math.round(weight * mobileScore * rating * 100) / 100;
+
   const maxOptionScore = question.options.reduce((max, option) => (option.score > max ? option.score : max), 0);
   const categoryId = question.categoryId ?? UNCATEGORISED_ID;
   const categoryName = question.categoryId ? categoryMap.get(question.categoryId)?.name ?? UNCATEGORISED_LABEL : UNCATEGORISED_LABEL;
-
   const componentId = question.componentId ?? null;
   const measureId = question.measureId ?? null;
-  const componentName = componentId ? componentMap.get(componentId)?.name ?? '' : '';
-  const measureName = measureId ? measureMap.get(measureId)?.name ?? '' : '';
 
   return {
     questionId: question.id,
     prompt: question.prompt,
     componentId,
-    componentName,
+    componentName: componentId ? componentMap.get(componentId)?.name ?? '' : '',
     measureId,
-    measureName,
+    measureName: measureId ? measureMap.get(measureId)?.name ?? '' : '',
     categoryId,
     categoryName,
     questionWeight: weight,
-    selectedLabel: selectedOption?.label ?? 'No answer provided',
     rating,
-    weightedScore: Math.round(weight * optionScore * rating * 100) / 100,
+    desktop: {
+      answerValue: desktopAnswer,
+      answerLabel: desktopLabel,
+      score: desktopScore,
+      weightedScore: desktopWeightedScore
+    },
+    mobile: {
+      answerValue: mobileAnswer,
+      answerLabel: mobileLabel,
+      score: mobileScore,
+      weightedScore: mobileWeightedScore
+    },
     maxWeightedScore: Math.round(weight * maxOptionScore * DEFAULT_RATING * 100) / 100
   };
 };
@@ -169,11 +218,11 @@ const resolveResultsEndpoint = (): string => {
 
 const QuestionnaireApp = () => {
   const [currentStep, setCurrentStep] = useState<'form' | 'results'>('form');
-  const [selectedDomainId] = useState(() => resolveInitialDomain());
+  const [selectedDomainId, setSelectedDomainId] = useState(() => resolveInitialDomain());
+  const [siteUrl, setSiteUrl] = useState(() => resolveInitialSiteUrl());
   const [responses, setResponses] = useState<Record<string, Response>>({});
   const [weights, setWeights] = useState<Record<string, number>>({});
   const [error, setError] = useState('');
-
   const resultsEndpoint = useMemo(() => resolveResultsEndpoint(), []);
 
   const selectedDomain = useMemo(
@@ -204,6 +253,7 @@ const QuestionnaireApp = () => {
     const url = new URL(window.location.href);
     if (selectedDomainId) {
       url.searchParams.set('domain', selectedDomainId);
+    if (siteUrl) { url.searchParams.set('site', siteUrl); } else { url.searchParams.delete('site'); }
     } else {
       url.searchParams.delete('domain');
     }
@@ -218,10 +268,20 @@ const QuestionnaireApp = () => {
     [domainQuestions, responses, weights]
   );
 
-  const totalScore = useMemo(
-    () => results.reduce((sum, row) => sum + row.weightedScore, 0),
+  const totals = useMemo(
+    () =>
+      results.reduce(
+        (acc, row) => ({
+          desktop: acc.desktop + row.desktop.weightedScore,
+          mobile: acc.mobile + row.mobile.weightedScore
+        }),
+        { desktop: 0, mobile: 0 }
+      ),
     [results]
   );
+
+  const totalDesktopScore = totals.desktop;
+  const totalMobileScore = totals.mobile;
 
   const maxScore = useMemo(
     () => results.reduce((sum, row) => sum + row.maxWeightedScore, 0),
@@ -240,7 +300,8 @@ const QuestionnaireApp = () => {
         description: selectedDomain.description
       },
       scores: {
-        total: totalScore,
+        desktop: totalDesktopScore,
+        mobile: totalMobileScore,
         max: maxScore
       },
       responses: results.map((row) => ({
@@ -254,10 +315,9 @@ const QuestionnaireApp = () => {
         categoryName: row.categoryName,
         weight: row.questionWeight,
         rating: row.rating,
-        weightedScore: row.weightedScore,
-        maxWeightedScore: row.maxWeightedScore,
-        answerLabel: row.selectedLabel,
-        answerValue: responses[row.questionId]?.answer ?? ''
+        desktop: row.desktop,
+        mobile: row.mobile,
+        maxWeightedScore: row.maxWeightedScore
       })),
       submittedAt: new Date().toISOString()
     };
@@ -273,18 +333,19 @@ const QuestionnaireApp = () => {
     } catch (error) {
       console.error('Failed to submit questionnaire results', error);
     }
-  }, [resultsEndpoint, selectedDomain, results, totalScore, maxScore, responses]);
+  }, [resultsEndpoint, selectedDomain, results, totalDesktopScore, totalMobileScore, maxScore]);
 
   const isComplete = domainQuestions.length > 0 && domainQuestions.every((question) => {
     const response = responses[question.id];
-    return !!response?.answer && response.rating >= 0;
+    return !!response?.desktopAnswer && !!response?.mobileAnswer && response.rating >= 0;
   });
 
-  const handleAnswerChange = (questionId: string, answer: string) => {
+  const handleAnswerChange = (questionId: string, answer: string, device: Device) => {
     setResponses((prev) => ({
       ...prev,
       [questionId]: {
-        answer,
+        desktopAnswer: device === 'desktop' ? answer : prev[questionId]?.desktopAnswer ?? '',
+        mobileAnswer: device === 'mobile' ? answer : prev[questionId]?.mobileAnswer ?? '',
         rating: prev[questionId]?.rating ?? DEFAULT_RATING
       }
     }));
@@ -294,7 +355,8 @@ const QuestionnaireApp = () => {
     setResponses((prev) => ({
       ...prev,
       [questionId]: {
-        answer: prev[questionId]?.answer ?? '',
+        desktopAnswer: prev[questionId]?.desktopAnswer ?? '',
+        mobileAnswer: prev[questionId]?.mobileAnswer ?? '',
         rating
       }
     }));
@@ -305,6 +367,49 @@ const QuestionnaireApp = () => {
       ...prev,
       [questionId]: Number.isFinite(value) && value >= 0 ? value : prev[questionId] ?? 0
     }));
+  };
+
+  const handleDownload = () => {
+    if (!results.length) return;
+
+    const headers = [
+      'Question',
+      'Module',
+      'Measure',
+      'Selected mobile option',
+      'Mobile score',
+      'Mobile grade',
+      'Comment Mobile',
+      'Selected desktop option',
+      'Desktop score',
+      'Desktop grade',
+      'Comment Desktop',
+      'Suggestions'
+    ];
+
+    const rowsForExport = results.map((row) => ({
+      Question: row.prompt,
+      Module: row.componentName || '',
+      Measure: row.measureName || '',
+      'Selected mobile option': row.mobile.answerLabel,
+      'Mobile score': row.mobile.score.toFixed(2),
+      'Mobile grade': gradeFromScore(row.mobile.score),
+      'Comment Mobile': '',
+      'Selected desktop option': row.desktop.answerLabel,
+      'Desktop score': row.desktop.score.toFixed(2),
+      'Desktop grade': gradeFromScore(row.desktop.score),
+      'Comment Desktop': '',
+      Suggestions: ''
+    }));
+
+    const worksheet = XLSX.utils.json_to_sheet(rowsForExport, { header: headers });
+    worksheet['!cols'] = headers.map(() => ({ wch: 28 }));
+    const workbook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(workbook, worksheet, 'Results');
+
+    const safeDomainName = selectedDomain?.name?.replace(/[^a-z0-9]+/gi, '_') ?? 'results';
+    const timestamp = new Date().toISOString().slice(0, 10);
+    XLSX.writeFile(workbook, `${safeDomainName}_questionnaire_${timestamp}.xlsx`);
   };
 
   const handleSubmit = () => {
@@ -377,6 +482,31 @@ const QuestionnaireApp = () => {
               <Typography variant="h5" fontWeight={600}>
                 Configure your checklist
               </Typography>
+            <TextField
+              size="small"
+              label="Site URL (optional)"
+              placeholder="https://example.com"
+              value={siteUrl}
+              onChange={(e) => setSiteUrl(e.target.value)}
+              fullWidth
+            />
+<FormControl fullWidth>
+              <InputLabel id="questionnaire-domain-select-label">Domain</InputLabel>
+              <Select
+                size="small"
+                labelId="questionnaire-domain-select-label"
+                value={selectedDomainId}
+                label="Domain"
+                onChange={(event) => setSelectedDomainId(event.target.value as string)}
+              >
+                {domains.map((domain) => (
+                  <MenuItem key={domain.id} value={domain.id}>
+                    {domain.name}
+                  </MenuItem>
+                ))}
+              </Select>
+            </FormControl>
+            
               <Typography variant="body2" color="text.secondary">
                 Weights are editable per question. Ratings default to 10 to reflect a best-case assessment.
               </Typography>
@@ -448,10 +578,17 @@ const QuestionnaireApp = () => {
 
             {currentStep === 'results' && (
               <Stack spacing={2.5}>
-                <SummaryCard total={totalScore} max={maxScore} />
-                <ResultsTable rows={results} total={totalScore} maxScore={maxScore} />
+                <SummaryCard totals={{ desktop: totalDesktopScore, mobile: totalMobileScore }} max={maxScore} />
+                <ResultsTable rows={results} totals={{ desktop: totalDesktopScore, mobile: totalMobileScore }} maxScore={maxScore} />
                 <Divider />
                 <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} justifyContent="flex-end">
+                  <Button
+                    variant="outlined"
+                    startIcon={<DownloadIcon />}
+                    onClick={handleDownload}
+                  >
+                    Download XLSX
+                  </Button>
                   <Button variant="text" onClick={handleEditResponses}>
                     Edit answers
                   </Button>
@@ -468,8 +605,49 @@ const QuestionnaireApp = () => {
     </Container>
   );
 };
-const SummaryCard = ({ total, max }: { total: number; max: number }) => {
-  const percent = max > 0 ? Math.min((total / max) * 100, 100) : 0;
+const SummaryCard = ({ totals, max }: { totals: { desktop: number; mobile: number }; max: number }) => {
+  const renderDevice = (label: string, score: number) => {
+    const percent = max > 0 ? Math.min((score / max) * 100, 100) : 0;
+    const color: 'success' | 'warning' | 'error' = percent >= 70 ? 'success' : percent >= 40 ? 'warning' : 'error';
+
+    return (
+      <Stack spacing={1.5} alignItems="center" sx={{ minWidth: { xs: '100%', sm: 180 } }}>
+        <Box sx={{ position: 'relative', display: 'inline-flex' }}>
+          <CircularProgress variant="determinate" value={percent} size={72} thickness={5} color={color} />
+          <Box
+            sx={{
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              bottom: 0,
+              right: 0,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center'
+            }}
+          >
+            <Typography variant="subtitle2" fontWeight={700}>
+              {percent.toFixed(0)}%
+            </Typography>
+          </Box>
+        </Box>
+        <Stack spacing={0.5} alignItems="center" sx={{ width: '100%' }}>
+          <Typography variant="subtitle1" fontWeight={600}>
+            {label}
+          </Typography>
+          <Typography variant="body2" color="text.secondary">
+            {score.toFixed(2)} of {max.toFixed(2)} points
+          </Typography>
+          <LinearProgress
+            variant="determinate"
+            value={percent}
+            sx={{ width: '100%', height: 6, borderRadius: 3, bgcolor: 'grey.100' }}
+            color={color}
+          />
+        </Stack>
+      </Stack>
+    );
+  };
 
   return (
     <Paper
@@ -478,51 +656,13 @@ const SummaryCard = ({ total, max }: { total: number; max: number }) => {
         p: 2.5,
         borderRadius: 3,
         display: 'flex',
-        alignItems: 'center',
+        alignItems: 'stretch',
         gap: 3,
-        flexWrap: 'wrap'
+        flexWrap: { xs: 'wrap', md: 'nowrap' }
       }}
     >
-      <Box sx={{ position: 'relative', display: 'inline-flex' }}>
-        <CircularProgress
-          variant="determinate"
-          value={percent}
-          size={88}
-          thickness={5}
-          color={percent >= 70 ? 'success' : percent >= 40 ? 'warning' : 'error'}
-        />
-        <Box
-          sx={{
-            top: 0,
-            left: 0,
-            bottom: 0,
-            right: 0,
-            position: 'absolute',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center'
-          }}
-        >
-          <Typography variant="subtitle1" fontWeight={700}>
-            {percent.toFixed(0)}%
-          </Typography>
-        </Box>
-      </Box>
-
-      <Stack spacing={1} sx={{ minWidth: { xs: '100%', sm: 240 }, flexGrow: 1 }}>
-        <Typography variant="subtitle1" fontWeight={600}>
-          Overall score
-        </Typography>
-        <Typography variant="body2" color="text.secondary">
-          {total.toFixed(2)} out of {max.toFixed(2)} total points.
-        </Typography>
-        <LinearProgress
-          variant="determinate"
-          value={percent}
-          sx={{ height: 6, borderRadius: 3, bgcolor: 'grey.100' }}
-          color={percent >= 70 ? 'success' : percent >= 40 ? 'warning' : 'error'}
-        />
-      </Stack>
+      {renderDevice('Desktop', totals.desktop)}
+      {renderDevice('Mobile', totals.mobile)}
     </Paper>
   );
 };
@@ -538,11 +678,57 @@ const QuestionCard = ({
   question: Question;
   response: Response | undefined;
   weight: number;
-  onAnswerChange: (questionId: string, answer: string) => void;
+  onAnswerChange: (questionId: string, answer: string, device: Device) => void;
   onRatingChange: (questionId: string, rating: number) => void;
   onWeightChange: (questionId: string, weight: number) => void;
 }) => {
   const ratingValue = response?.rating ?? DEFAULT_RATING;
+
+  const renderSelector = (device: Device) => {
+    const deviceLabel = device === 'desktop' ? 'Desktop' : 'Mobile';
+    const value = device === 'desktop' ? response?.desktopAnswer ?? '' : response?.mobileAnswer ?? '';
+
+    if (question.inputType === 'radio') {
+      return (
+        <FormControl component="fieldset" sx={{ flex: 1, minWidth: { sm: 220 } }}>
+          <FormLabel component="legend">{deviceLabel}</FormLabel>
+          <RadioGroup
+            name={`${question.id}-${device}-options`}
+            value={value}
+            onChange={(event) => onAnswerChange(question.id, event.target.value, device)}
+          >
+            {question.options.map((option) => (
+              <FormControlLabel
+                key={`${device}-${option.value}`}
+                value={option.value}
+                control={<Radio />}
+                label={option.label}
+              />
+            ))}
+          </RadioGroup>
+        </FormControl>
+      );
+    }
+
+    return (
+      <FormControl fullWidth sx={{ flex: 1 }}>
+        <InputLabel id={`${question.id}-${device}-select-label`}>{`${deviceLabel} answer`}</InputLabel>
+          <Select
+            size="small"
+          labelId={`${question.id}-${device}-select-label`}
+          value={value}
+          label={`${deviceLabel} answer`}
+          onChange={(event) => onAnswerChange(question.id, event.target.value as string, device)}
+        >
+          {question.options.map((option) => (
+            <MenuItem key={`${device}-${option.value}`} value={option.value}>
+              {option.label}
+            </MenuItem>
+          ))}
+        </Select>
+      </FormControl>
+    );
+  };
 
   return (
     <Paper
@@ -574,34 +760,10 @@ const QuestionCard = ({
           </Stack>
         </Stack>
 
-        {question.inputType === 'radio' ? (
-          <FormControl>
-            <RadioGroup
-              value={response?.answer ?? ''}
-              onChange={(event) => onAnswerChange(question.id, event.target.value)}
-            >
-              {question.options.map((option) => (
-                <FormControlLabel key={option.value} value={option.value} control={<Radio />} label={option.label} />
-              ))}
-            </RadioGroup>
-          </FormControl>
-        ) : (
-          <FormControl fullWidth>
-            <InputLabel id={`${question.id}-select-label`}>Select an answer</InputLabel>
-            <Select
-              labelId={`${question.id}-select-label`}
-              value={response?.answer ?? ''}
-              label="Select an answer"
-              onChange={(event) => onAnswerChange(question.id, event.target.value)}
-            >
-              {question.options.map((option) => (
-                <MenuItem key={option.value} value={option.value}>
-                  {option.label}
-                </MenuItem>
-              ))}
-            </Select>
-          </FormControl>
-        )}
+        <Stack direction={{ xs: 'column', md: 'row' }} spacing={2}>
+          {renderSelector('desktop')}
+          {renderSelector('mobile')}
+        </Stack>
 
         <Box>
           <Stack direction="row" justifyContent="space-between" alignItems="center">
@@ -610,7 +772,7 @@ const QuestionCard = ({
             </Typography>
             <Chip label={ratingValue} size="small" color="primary" variant="outlined" />
           </Stack>
-          <Slider
+          <Slider size="small"
             sx={{ mt: 1 }}
             value={ratingValue}
             min={0}
@@ -626,7 +788,15 @@ const QuestionCard = ({
   );
 };
 
-const ResultsTable = ({ rows, total, maxScore }: { rows: ResultRow[]; total: number; maxScore: number }) => (
+const ResultsTable = ({
+  rows,
+  totals,
+  maxScore
+}: {
+  rows: ResultRow[];
+  totals: { desktop: number; mobile: number };
+  maxScore: number;
+}) => (
   <Stack spacing={2}>
     <TableContainer component={Paper} variant="outlined" sx={{ borderRadius: 3 }}>
       <Table size="small" sx={{ '& th, & td': { whiteSpace: 'nowrap' } }}>
@@ -634,10 +804,12 @@ const ResultsTable = ({ rows, total, maxScore }: { rows: ResultRow[]; total: num
           <TableRow>
             <TableCell>Category</TableCell>
             <TableCell>Question</TableCell>
-            <TableCell>Selected answer</TableCell>
+            <TableCell>Desktop answer</TableCell>
+            <TableCell>Mobile answer</TableCell>
             <TableCell align="right">Weight</TableCell>
             <TableCell align="right">Rating</TableCell>
-            <TableCell align="right">Weighted score</TableCell>
+            <TableCell align="right">Desktop score</TableCell>
+            <TableCell align="right">Mobile score</TableCell>
             <TableCell align="right">Max score</TableCell>
           </TableRow>
         </TableHead>
@@ -657,7 +829,10 @@ const ResultsTable = ({ rows, total, maxScore }: { rows: ResultRow[]; total: num
                 </Tooltip>
               </TableCell>
               <TableCell>
-                <Typography variant="body2">{row.selectedLabel}</Typography>
+                <Typography variant="body2">{row.desktop.answerLabel}</Typography>
+              </TableCell>
+              <TableCell>
+                <Typography variant="body2">{row.mobile.answerLabel}</Typography>
               </TableCell>
               <TableCell align="right">
                 <Typography variant="body2">{row.questionWeight.toFixed(2)}</Typography>
@@ -667,7 +842,12 @@ const ResultsTable = ({ rows, total, maxScore }: { rows: ResultRow[]; total: num
               </TableCell>
               <TableCell align="right">
                 <Typography variant="body2" fontWeight={600}>
-                  {row.weightedScore.toFixed(2)}
+                  {row.desktop.weightedScore.toFixed(2)}
+                </Typography>
+              </TableCell>
+              <TableCell align="right">
+                <Typography variant="body2" fontWeight={600}>
+                  {row.mobile.weightedScore.toFixed(2)}
                 </Typography>
               </TableCell>
               <TableCell align="right">
@@ -676,12 +856,17 @@ const ResultsTable = ({ rows, total, maxScore }: { rows: ResultRow[]; total: num
             </TableRow>
           ))}
           <TableRow>
-            <TableCell colSpan={5} align="right">
+            <TableCell colSpan={6} align="right">
               <Typography variant="subtitle2">Total</Typography>
             </TableCell>
             <TableCell align="right">
               <Typography variant="subtitle1" fontWeight={700}>
-                {total.toFixed(2)}
+                {totals.desktop.toFixed(2)}
+              </Typography>
+            </TableCell>
+            <TableCell align="right">
+              <Typography variant="subtitle1" fontWeight={700}>
+                {totals.mobile.toFixed(2)}
               </Typography>
             </TableCell>
             <TableCell align="right">
@@ -697,3 +882,9 @@ const ResultsTable = ({ rows, total, maxScore }: { rows: ResultRow[]; total: num
 );
 
 export default QuestionnaireApp;
+
+
+
+
+
+

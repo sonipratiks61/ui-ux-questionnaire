@@ -17,6 +17,7 @@ import {
   DialogActions,
   DialogContent,
   DialogTitle,
+  FormControlLabel,
   IconButton,
   List,
   ListItem,
@@ -26,6 +27,7 @@ import {
   Paper,
   Select,
   Stack,
+  Switch,
   Tab,
   Tabs,
   TextField,
@@ -289,11 +291,15 @@ const AdminApp = () => {
         isNew: true
       });
     } else {
-      const question = questions[questionIndex];
+      const question = JSON.parse(JSON.stringify(questions[questionIndex])) as Question;
+      const normalizedQuestion = {
+        ...question,
+        enabled: question.enabled ?? false
+      };
       setQuestionDialog({
         open: true,
         questionIndex,
-        data: JSON.parse(JSON.stringify(question)),
+        data: normalizedQuestion,
         isNew: false
       });
     }
@@ -342,7 +348,8 @@ const AdminApp = () => {
     const normalized: Question = {
       ...data,
       componentId: data.componentId ? data.componentId : null,
-      measureId: data.measureId ? data.measureId : null
+      measureId: data.measureId ? data.measureId : null,
+      enabled: data.enabled ?? false
     };
 
     setQuestions((prev) => {
@@ -387,6 +394,15 @@ const AdminApp = () => {
     });
     setDirtyCategories(true);
     handleCategoryDialogClose();
+  };
+
+  const toggleQuestionEnabled = (questionIndex: number, enabled: boolean) => {
+    setQuestions((prev) => {
+      const next = [...prev];
+      next[questionIndex] = { ...next[questionIndex], enabled };
+      return next;
+    });
+    setDirtyQuestions(true);
   };
 
   const saveComponentDialog = () => {
@@ -814,17 +830,32 @@ const AdminApp = () => {
                                               <Stack direction={{ xs: 'column', sm: 'row' }} spacing={0.5}>
                                                 {question.componentId && (
                                                   <Typography variant="caption" color="text.secondary">
-                                                    Component: {componentMap.get(question.componentId)?.name ?? question.componentId}
+                                                    Component: {componentMap.get(question.componentId ?? '')?.name ?? question.componentId}
                                                   </Typography>
                                                 )}
                                                 {question.measureId && (
                                                   <Typography variant="caption" color="text.secondary">
-                                                    Measure: {measureMap.get(question.measureId)?.name ?? question.measureId}
+                                                    Measure: {measureMap.get(question.measureId ?? '')?.name ?? question.measureId}
                                                   </Typography>
                                                 )}
                                               </Stack>
                                             )}
+                                            {questions[index]?.enabled === false && (
+                                              <Chip label="Disabled" color="warning" size="small" sx={{ mt: 0.5 }} />
+                                            )}
                                           </Box>
+                                          <FormControlLabel
+                                            control={
+                                              <Switch
+                                                size="small"
+                                                checked={questions[index]?.enabled === true}
+                                                onChange={(event) => toggleQuestionEnabled(index, event.target.checked)}
+                                                color="primary"
+                                              />
+                                            }
+                                            label={questions[index]?.enabled === true ? 'Enabled' : 'Disabled'}
+                                            sx={{ ml: 1.5 }}
+                                          />
                                           <IconButton size="small" onClick={() => openQuestionDialog(index)} aria-label="Edit question">
                                             <EditIcon fontSize="small" />
                                           </IconButton>
@@ -1016,6 +1047,23 @@ const AdminApp = () => {
                   ))}
                 </TextField>
               </Stack>
+              <FormControlLabel
+                control={(
+                  <Switch
+                    checked={questionDialog.data.enabled !== false}
+                    onChange={(event) =>
+                      setQuestionDialog((prev) =>
+                        prev
+                          ? { ...prev, data: { ...prev.data, enabled: event.target.checked } }
+                          : prev
+                      )
+                    }
+                    color="primary"
+                  />
+                )}
+                label={questionDialog.data.enabled !== false ? 'Question enabled' : 'Question disabled'}
+              />
+
               <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1}>
                 <Select
                   size="small"
@@ -1428,3 +1476,5 @@ const AdminApp = () => {
 };
 
 export default AdminApp;
+
+

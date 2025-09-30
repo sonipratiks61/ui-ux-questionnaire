@@ -12,6 +12,7 @@ export type Question = {
   weight: number;
   componentId?: string | null;
   measureId?: string | null;
+  enabled?: boolean;
   options: AnswerOption[];
   domainIds: string[];
   categoryId?: string | null;
